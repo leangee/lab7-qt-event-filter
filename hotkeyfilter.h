@@ -1,0 +1,14 @@
+#ifndef HOTKEYFILTER_H
+#define HOTKEYFILTER_H
+#include <QObject>
+class HotkeyFilter : public QObject {
+    Q_OBJECT
+public:
+    explicit HotkeyFilter(QObject *parent = nullptr);
+    bool eventFilter(QObject *watched, QEvent *event) override;
+signals:
+    void saveRequested();
+    void newRequested();
+    void findRequested();
+};
+#endif
